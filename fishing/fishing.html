@@ -1,1 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nathan McCoy — Fishing</title>
+    <style>
+        /* ==========================================================================
+           1. DESIGN TOKENS & BASE RESET (Swiss-Editorial Minimalism)
+           ========================================================================== */
+        :root {
+            --bg-primary: #ffffff;
+            --bg-placeholder: #f5f5f5;
+            --text-primary: #111111;
+            --text-secondary: #6b7280;
+            --text-muted: #9ca3af;
+            --border-hairline: #e5e7eb;
+            --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            --max-width: 960px;
+            --transition-fast: 180ms ease;
+            --transition-image: 420ms cubic-bezier(0.22, 1, 0.36, 1);
+        }
 
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            font-family: var(--font-sans);
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.5;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        body.lightbox-open {
+            overflow: hidden;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button {
+            font-family: inherit;
+            background: none;
+            border: none;
+            color: inherit;
+            cursor: pointer;
+        }
+
+        a:focus-visible,
+        button:focus-visible,
+        .photo-item:focus-visible {
+            outline: 1px solid var(--text-primary);
+            outline-offset: 4px;
+        }
+
+        /* ==========================================================================
+           2. MINIMAL TOP BAR
+           ========================================================================== */
+        .top-bar {
+            width: 100%;
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 36px 24px 0;
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .back-link {
+            font-size: 0.8125rem;
+            color: var(--text-secondary);
+            transition: color var(--transition-fast);
+            white-space: nowrap;
+            padding: 6px 0;
+        }
+
+        .back-link:hover {
+            color: var(--text-primary);
+        }
+
+        .page-title {
+            font-size: 0.875rem;
+            font-weight: 500;
+            letter-spacing: -0.01em;
+            color: var(--text-primary);
+        }
+
+        /* ==========================================================================
+           3. CLEAN SCROLLING PHOTO GALLERY
+           ========================================================================== */
+        .gallery-container {
+            width: 100%;
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 64px 24px 96px;
+            flex: 1;
+        }
+
+        .photo-stream {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 36px;
+            align-items: start;
+        }
+
+        @media (min-width: 720px) {
+            .photo-stream {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 48px 36px;
+            }
+
+            /* Full-width hero frames span both columns on desktop */
+            .photo-item.is-wide {
+                grid-column: span 2;
+            }
+        }
+
+        .photo-item {
+            display: block;
+            width: 100%;
+            cursor: pointer;
+        }
+
+        .photo-frame {
+            position: relative;
+            width: 100%;
+            overflow: hidden;
+            background-color: var(--bg-placeholder);
+        }
+
+        /* Sharp gallery-print aspect ratios */
+        .aspect-wide {
+            aspect-ratio: 16 / 10;
+        }
+
+        .aspect-landscape {
+            aspect-ratio: 4 / 3;
+        }
+
+        .aspect-portrait {
+            aspect-ratio: 4 / 5;
+        }
+
+        .photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform var(--transition-image), opacity var(--transition-fast);
+        }
+
+        .photo-item:hover .photo-frame img {
+            transform: scale(1.012);
+            opacity: 0.95;
+        }
+
+        /* Subtle Architectural Placeholder (shown before actual photos are uploaded) */
+        .photo-placeholder {
+            width: 100%;
+            height: 100%;
+            background-color: var(--bg-placeholder);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            text-align: center;
+            transition: background-color var(--transition-fast);
+        }
+
+        .photo-item:hover .photo-placeholder {
+            background-color: #efefef;
+        }
+
+        .placeholder-label {
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            letter-spacing: 0.02em;
+            word-break: break-all;
+        }
+
+        /* Optional Ultra-Subtle One-Line Caption */
+        .photo-caption {
+            margin-top: 10px;
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            letter-spacing: 0.01em;
+            line-height: 1.4;
+        }
+
+        /* ==========================================================================
+           4. FULL-SCREEN MINIMALIST LIGHTBOX
+           ========================================================================== */
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            z-index: 100;
+            background-color: rgba(255, 255, 255, 0.98);
+            display: flex;
+            flex-direction: column;
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transition: opacity 200ms ease, visibility 200ms ease;
+        }
+
+        .lightbox.is-open {
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+        }
+
+        .lightbox-topbar {
+            width: 100%;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 20px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-shrink: 0;
+        }
+
+        .lightbox-counter {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            font-variant-numeric: tabular-nums;
+            letter-spacing: 0.05em;
+        }
+
+        .lightbox-close {
+            font-size: 0.8125rem;
+            color: var(--text-secondary);
+            padding: 8px 10px;
+            transition: color var(--transition-fast);
+        }
+
+        .lightbox-close:hover {
+            color: var(--text-primary);
+        }
+
+        .lightbox-stage {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 8px 24px 24px;
+            overflow: hidden;
+        }
+
+        .lightbox-media {
+            width: 100%;
+            max-width: 1040px;
+            max-height: 76vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .lightbox-media img {
+            max-width: 100%;
+            max-height: 76vh;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            display: block;
+        }
+
+        .lightbox-media .photo-placeholder {
+            width: min(100%, 760px);
+            aspect-ratio: 4 / 3;
+            max-height: 68vh;
+        }
+
+        .lightbox-caption {
+            margin-top: 16px;
+            font-size: 0.8125rem;
+            color: var(--text-secondary);
+            text-align: center;
+            min-height: 1.25rem;
+        }
+
+        .lightbox-controls {
+            width: 100%;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 16px 24px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-shrink: 0;
+        }
+
+        .lightbox-nav-btn {
+            font-size: 0.8125rem;
+            color: var(--text-secondary);
+            padding: 10px 12px;
+            transition: color var(--transition-fast);
+        }
+
+        .lightbox-nav-btn:hover {
+            color: var(--text-primary);
+        }
+
+        /* ==========================================================================
+           5. MINIMAL FOOTER
+           ========================================================================== */
+        .site-footer {
+            width: 100%;
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 0 24px 48px;
+        }
+
+        .footer-inner {
+            border-top: 1px solid var(--border-hairline);
+            padding-top: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            font-size: 0.8125rem;
+            color: var(--text-secondary);
+        }
+
+        /* ==========================================================================
+           6. MOBILE REFINEMENTS
+           ========================================================================== */
+        @media (max-width: 600px) {
+            .top-bar {
+                padding: 24px 18px 0;
+            }
+
+            .gallery-container {
+                padding: 40px 18px 64px;
+            }
+
+            .photo-stream {
+                gap: 32px;
+            }
+
+            .site-footer {
+                padding: 0 18px 36px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ==================== MINIMAL TOP BAR ==================== -->
+    <header class="top-bar">
+        <a href="index.html" class="back-link">&larr; Back to CV</a>
+        <h1 class="page-title">Nathan McCoy &mdash; Fishing</h1>
+    </header>
+
+    <!-- ==================== CLEAN SCROLLING PHOTO STREAM ==================== -->
+    <main class="gallery-container">
+        <div id="photo-stream" class="photo-stream" aria-label="Fishing photography gallery"></div>
+    </main>
+
+    <!-- ==================== MINIMAL FOOTER ==================== -->
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <a href="index.html" class="back-link">&larr; Back to CV</a>
+            <span>&copy; Nathan McCoy</span>
+        </div>
+    </footer>
+
+    <!-- ==================== FULL-SCREEN LIGHTBOX ==================== -->
+    <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Full screen photograph">
+        <div class="lightbox-topbar">
+            <span id="lightbox-counter" class="lightbox-counter">1 / 9</span>
+            <button type="button" id="lightbox-close" class="lightbox-close" aria-label="Close">Close &times;</button>
+        </div>
+
+        <div id="lightbox-stage" class="lightbox-stage">
+            <div id="lightbox-media" class="lightbox-media"></div>
+            <p id="lightbox-caption" class="lightbox-caption"></p>
+        </div>
+
+        <div class="lightbox-controls">
+            <button type="button" id="lightbox-prev" class="lightbox-nav-btn" aria-label="Previous photo">&larr; Prev</button>
+            <button type="button" id="lightbox-next" class="lightbox-nav-btn" aria-label="Next photo">Next &rarr;</button>
+        </div>
+    </div>
+
+    <!-- ==================== PHOTO DATA & LIGHTBOX SCRIPT ==================== -->
+    <script>
+        /* ==========================================================================
+           YOUR PHOTOS — EASY TO EDIT
+           --------------------------------------------------------------------------
+           1. Upload your images into a folder named `fishing/` in your GitHub repo.
+           2. Update the list below with your filenames.
+           3. `aspect` options:
+              - "wide"      : Full-width hero photo (16:10) spanning both columns
+              - "landscape" : Side-by-side 4:3 photo
+              - "portrait"  : Side-by-side 4:5 photo
+           4. `caption` is optional — leave as "" to show no text under the photo.
+           ========================================================================== */
+        const PHOTOS = [
+            {
+                src: "fishing/photo-1.jpg",
+                aspect: "wide",
+                caption: "Brazos River, Waco"
+            },
+            {
+                src: "fishing/photo-2.jpg",
+                aspect: "portrait",
+                caption: "North Sound Flats, Grand Cayman"
+            },
+            {
+                src: "fishing/photo-3.jpg",
+                aspect: "portrait",
+                caption: "Guadalupe River"
+            },
+            {
+                src: "fishing/photo-4.jpg",
+                aspect: "wide",
+                caption: "Port Aransas, TX"
+            },
+            {
+                src: "fishing/photo-5.jpg",
+                aspect: "landscape",
+                caption: ""
+            },
+            {
+                src: "fishing/photo-6.jpg",
+                aspect: "landscape",
+                caption: "Texas Hill Country"
+            },
+            {
+                src: "fishing/photo-7.jpg",
+                aspect: "wide",
+                caption: "Cayman Islands"
+            },
+            {
+                src: "fishing/photo-8.jpg",
+                aspect: "portrait",
+                caption: ""
+            },
+            {
+                src: "fishing/photo-9.jpg",
+                aspect: "portrait",
+                caption: "Texas Gulf Coast"
+            }
+        ];
+
+        /* ==========================================================================
+           DOM REFERENCES & STATE
+           ========================================================================== */
+        const streamEl = document.getElementById("photo-stream");
+        const lightboxEl = document.getElementById("lightbox");
+        const lightboxStage = document.getElementById("lightbox-stage");
+        const lightboxMedia = document.getElementById("lightbox-media");
+        const lightboxCaption = document.getElementById("lightbox-caption");
+        const lightboxCounter = document.getElementById("lightbox-counter");
+        const closeBtn = document.getElementById("lightbox-close");
+        const prevBtn = document.getElementById("lightbox-prev");
+        const nextBtn = document.getElementById("lightbox-next");
+
+        let currentIndex = 0;
+        let touchStartX = 0;
+
+        /* ==========================================================================
+           GRACEFUL PLACEHOLDER (Shown when local file is not yet uploaded)
+           ========================================================================== */
+        function createPlaceholder(src) {
+            const div = document.createElement("div");
+            div.className = "photo-placeholder";
+            div.innerHTML = `<span class="placeholder-label">${src}</span>`;
+            return div;
+        }
+
+        /* ==========================================================================
+           RENDER GALLERY
+           ========================================================================== */
+        function renderGallery() {
+            streamEl.innerHTML = "";
+
+            PHOTOS.forEach((photo, index) => {
+                const isWide = photo.aspect === "wide";
+                const aspectClass = isWide
+                    ? "aspect-wide"
+                    : photo.aspect === "portrait"
+                        ? "aspect-portrait"
+                        : "aspect-landscape";
+
+                const figure = document.createElement("figure");
+                figure.className = `photo-item${isWide ? " is-wide" : ""}`;
+                figure.setAttribute("tabindex", "0");
+                figure.setAttribute("role", "button");
+                figure.setAttribute("aria-label", photo.caption ? `View ${photo.caption}` : `View photograph ${index + 1}`);
+
+                const frame = document.createElement("div");
+                frame.className = `photo-frame ${aspectClass}`;
+
+                const img = document.createElement("img");
+                img.src = photo.src;
+                img.alt = photo.caption || `Fishing photograph ${index + 1}`;
+                img.loading = index < 2 ? "eager" : "lazy";
+
+                // Show clean architectural placeholder if image file isn't present yet
+                img.onerror = function () {
+                    frame.innerHTML = "";
+                    frame.appendChild(createPlaceholder(photo.src));
+                };
+
+                frame.appendChild(img);
+                figure.appendChild(frame);
+
+                // Only render caption if non-empty
+                if (photo.caption && photo.caption.trim() !== "") {
+                    const figcaption = document.createElement("figcaption");
+                    figcaption.className = "photo-caption";
+                    figcaption.textContent = photo.caption;
+                    figure.appendChild(figcaption);
+                }
+
+                figure.addEventListener("click", () => openLightbox(index));
+                figure.addEventListener("keydown", (e) => {
+                    if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault();
+                        openLightbox(index);
+                    }
+                });
+
+                streamEl.appendChild(figure);
+            });
+        }
+
+        /* ==========================================================================
+           LIGHTBOX CONTROLS
+           ========================================================================== */
+        function updateLightbox() {
+            const photo = PHOTOS[currentIndex];
+            if (!photo) return;
+
+            lightboxMedia.innerHTML = "";
+
+            const img = document.createElement("img");
+            img.src = photo.src;
+            img.alt = photo.caption || `Fishing photograph ${currentIndex + 1}`;
+            img.onerror = function () {
+                lightboxMedia.innerHTML = "";
+                lightboxMedia.appendChild(createPlaceholder(photo.src));
+            };
+
+            lightboxMedia.appendChild(img);
+            lightboxCaption.textContent = photo.caption || "";
+            lightboxCounter.textContent = `${currentIndex + 1} / ${PHOTOS.length}`;
+        }
+
+        function openLightbox(index) {
+            currentIndex = index;
+            updateLightbox();
+            lightboxEl.classList.add("is-open");
+            lightboxEl.setAttribute("aria-hidden", "false");
+            document.body.classList.add("lightbox-open");
+            closeBtn.focus();
+        }
+
+        function closeLightbox() {
+            lightboxEl.classList.remove("is-open");
+            lightboxEl.setAttribute("aria-hidden", "true");
+            document.body.classList.remove("lightbox-open");
+        }
+
+        function showPrev() {
+            currentIndex = (currentIndex - 1 + PHOTOS.length) % PHOTOS.length;
+            updateLightbox();
+        }
+
+        function showNext() {
+            currentIndex = (currentIndex + 1) % PHOTOS.length;
+            updateLightbox();
+        }
+
+        /* ==========================================================================
+           EVENT LISTENERS
+           ========================================================================== */
+        closeBtn.addEventListener("click", closeLightbox);
+        prevBtn.addEventListener("click", showPrev);
+        nextBtn.addEventListener("click", showNext);
+
+        lightboxStage.addEventListener("click", (e) => {
+            if (e.target === lightboxStage) closeLightbox();
+        });
+
+        document.addEventListener("keydown", (e) => {
+            if (!lightboxEl.classList.contains("is-open")) return;
+            if (e.key === "Escape") closeLightbox();
+            if (e.key === "ArrowLeft") showPrev();
+            if (e.key === "ArrowRight") showNext();
+        });
+
+        // Mobile swipe support inside lightbox
+        lightboxStage.addEventListener("touchstart", (e) => {
+            touchStartX = e.changedTouches[0].screenX;
+        }, { passive: true });
+
+        lightboxStage.addEventListener("touchend", (e) => {
+            const deltaX = e.changedTouches[0].screenX - touchStartX;
+            if (Math.abs(deltaX) > 45) {
+                if (deltaX > 0) showPrev();
+                else showNext();
+            }
+        }, { passive: true });
+
+        // Initialize on load
+        document.addEventListener("DOMContentLoaded", () => {
+            try {
+                renderGallery();
+            } catch (err) {
+                console.error("Failed to render photo gallery:", err);
+            }
+        });
+    </script>
+</body>
+</html>
