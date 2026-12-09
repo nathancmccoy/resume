@@ -12,7 +12,7 @@
             --bg-primary: #ffffff;
             --text-primary: #111111;
             --text-secondary: #555555;
-            --text-muted: #666666;
+            --text-muted: #777777;
             --border-hairline: #e5e5e5;
         }
 
@@ -99,9 +99,10 @@
 
     <!-- ==================== STICKY TOP NAVIGATION ==================== -->
     <nav class="no-print sticky top-0 z-50 bg-[#ffffff]/95 backdrop-blur-sm border-b border-[#e5e5e5]">
-        <div class="max-w-[740px] mx-auto px-5 sm:px-6 h-12 flex items-center justify-between gap-4">
+        <div class="max-w-[720px] mx-auto px-5 sm:px-6 h-12 flex items-center justify-between gap-4">
             <!-- Section Jump Links -->
-            <div class="flex items-center gap-4 sm:gap-5 overflow-x-auto no-scrollbar text-[0.8125rem] text-[#666666] whitespace-nowrap py-1">
+            <div class="flex items-center gap-4 sm:gap-5 overflow-x-auto no-scrollbar text-[0.8125rem] text-[#777777] whitespace-nowrap py-1">
+                <a href="#about" class="nav-link hover:text-[#111111] transition-colors">About</a>
                 <a href="#education" class="nav-link hover:text-[#111111] transition-colors">Education</a>
                 <a href="#work" class="nav-link hover:text-[#111111] transition-colors">Work</a>
                 <a href="#medical" class="nav-link hover:text-[#111111] transition-colors">Medical</a>
@@ -115,7 +116,7 @@
             <button
                 type="button"
                 onclick="window.print()"
-                class="shrink-0 text-[0.8125rem] text-[#111111] border border-[#e5e5e5] hover:border-[#111111] px-2.5 py-1 transition-colors cursor-pointer"
+                class="shrink-0 text-[0.8125rem] text-[#111111] border border-[#e5e5e5] hover:border-[#111111] px-2.5 py-1 rounded-[4px] transition-colors cursor-pointer"
                 aria-label="Print or save CV as PDF"
             >
                 Print / PDF
@@ -124,10 +125,10 @@
     </nav>
 
     <!-- ==================== MAIN CV CONTAINER ==================== -->
-    <main class="max-w-[740px] mx-auto px-5 sm:px-6 pb-20">
+    <main class="max-w-[720px] mx-auto px-5 sm:px-6 pt-10 sm:pt-14 pb-20">
 
         <!-- ==================== HEADER ==================== -->
-        <header class="pb-8 mb-8 border-b border-[#e5e5e5]">
+        <header class="pb-8 border-b border-[#e5e5e5]">
             <h1 class="text-2xl sm:text-[1.875rem] font-semibold tracking-tight text-[#111111]">
                 Nathan McCoy, MPH
             </h1>
@@ -141,47 +142,52 @@
         </header>
 
         <!-- ==================== ABOUT / BIO ==================== -->
-        <section aria-label="About" class="pb-10 mb-10 border-b border-[#e5e5e5]">
+        <section id="about" aria-label="About" class="py-8 sm:py-10 border-b border-[#e5e5e5]">
             <div class="flex flex-col sm:flex-row items-start gap-6 sm:gap-8">
                 <div class="shrink-0">
                     <img
                         src="nathan mccoy-1.jpg"
                         alt="Portrait of Nathan McCoy, MPH"
-                        class="w-36 sm:w-[150px] aspect-[4/5] object-cover object-top rounded-[4px] bg-[#f5f5f5]"
-                        onerror="this.onerror=null;this.src='https://placehold.co/300x375/f5f5f5/666666?text=Nathan+McCoy';"
+                        class="w-36 sm:w-[156px] aspect-[4/5] object-cover object-top rounded-[4px] bg-[#f5f5f5]"
+                        onerror="this.onerror=null;this.src='https://placehold.co/300x375/f5f5f5/777777?text=Nathan+McCoy';"
                     >
                 </div>
                 <div class="flex-1">
                     <p class="text-[0.9375rem] text-[#333333] leading-relaxed">
-                        I am a third-year osteopathic medical student at the Texas College of Osteopathic Medicine and a Rural Health Scholar with a Master of Public Health in Epidemiology from the Cayman Islands. My training and work in clinical care, public health policy, and community outreach have shaped my commitment to expanding healthcare access for underserved and rural populations. I aspire to become a Family Medicine physician dedicated to comprehensive, preventative, and longitudinal care while building lasting relationships with patients and the communities I serve. Outside of medicine, I am an avid fisherman who loves fly fishing, bird watching and breakfast burritos. Let me know if you have any questions about my resume or a new breakfast burrito spot I should know about! 
+                        I am an osteopathic medical student at the Texas College of Osteopathic Medicine (TCOM) and a Rural Health Scholar with a background in Public Health and Epidemiology from Baylor University. My experiences across clinical care, public health policy, and community outreach have deepened my commitment to rural healthcare, preventative medicine, and health equity. I aspire to become a Family Medicine physician dedicated to providing comprehensive, longitudinal care and building lasting relationships within underserved communities.
                     </p>
                 </div>
             </div>
         </section>
 
-        <div class="space-y-12">
+        <!-- ==================== SECTION 1: EDUCATION ==================== -->
+        <section id="education" class="py-8 sm:py-10 border-b border-[#e5e5e5]">
+            <h2 class="text-xs font-semibold uppercase tracking-[0.12em] text-[#777777] mb-6">
+                Education
+            </h2>
 
-            <!-- ==================== SECTION 1: EDUCATION ==================== -->
-           <!-- Education 1 -->
-            <div class="entry">
-              <div class="entry-header">
-                <span class="entry-title">Texas College of Osteopathic Medicine</span>
-            <span class="entry-date">Expected Graduation May 2028</span>
-                  </div>
-                  <div class="entry-sub">
-                    <span>Doctor of Osteopathic Medicine</span>
-            <span>Fort Worth, TX</span>
-              </div>
-                </div>
+            <div class="space-y-6">
+                <!-- Education 1 -->
+                <article class="cv-entry">
+                    <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-4">
+                        <h3 class="text-[0.9375rem] font-semibold text-[#111111]">Texas College of Osteopathic Medicine</h3>
+                        <span class="text-[0.8125rem] text-[#777777] sm:text-right shrink-0">Expected Graduation May 2028</span>
+                    </div>
+                    <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-4 mt-0.5">
+                        <p class="text-sm text-[#555555]">Doctor of Osteopathic Medicine</p>
+                        <span class="text-[0.8125rem] text-[#777777] sm:text-right shrink-0">Fort Worth, TX</span>
+                    </div>
+                </article>
+
                 <!-- Education 2 -->
                 <article class="cv-entry">
                     <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-4">
                         <h3 class="text-[0.9375rem] font-semibold text-[#111111]">Baylor University</h3>
-                        <span class="text-[0.8125rem] text-[#666666] sm:text-right shrink-0">August 2022 &ndash; May 2024</span>
+                        <span class="text-[0.8125rem] text-[#777777] sm:text-right shrink-0">August 2022 &ndash; May 2024</span>
                     </div>
                     <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-4 mt-0.5">
                         <p class="text-sm text-[#555555]">Masters of Public Health in Epidemiology</p>
-                        <span class="text-[0.8125rem] text-[#666666] sm:text-right shrink-0">Waco, TX</span>
+                        <span class="text-[0.8125rem] text-[#777777] sm:text-right shrink-0">Waco, TX</span>
                     </div>
                 </article>
 
@@ -189,11 +195,11 @@
                 <article class="cv-entry">
                     <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-4">
                         <h3 class="text-[0.9375rem] font-semibold text-[#111111]">Baylor University</h3>
-                        <span class="text-[0.8125rem] text-[#666666] sm:text-right shrink-0">May 2022</span>
+                        <span class="text-[0.8125rem] text-[#777777] sm:text-right shrink-0">May 2022</span>
                     </div>
                     <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-4 mt-0.5">
                         <p class="text-sm text-[#555555]">Bachelor of Science in Public Health</p>
-                        <span class="text-[0.8125rem] text-[#666666] sm:text-right shrink-0">Waco, TX</span>
+                        <span class="text-[0.8125rem] text-[#777777] sm:text-right shrink-0">Waco, TX</span>
                     </div>
                 </article>
             </div>
@@ -201,7 +207,7 @@
 
         <!-- ==================== SECTION 2: WORK EXPERIENCE ==================== -->
         <section id="work" class="py-8 sm:py-10 border-b border-[#e5e5e5]">
-            <h2 class="text-xs font-semibold uppercase tracking-[0.12em] text-[#666666] mb-6">
+            <h2 class="text-xs font-semibold uppercase tracking-[0.12em] text-[#777777] mb-6">
                 Work Experience
             </h2>
 
@@ -210,11 +216,11 @@
                 <article class="cv-entry">
                     <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-4">
                         <h3 class="text-[0.9375rem] font-semibold text-[#111111]">Lab Tech II</h3>
-                        <span class="text-[0.8125rem] text-[#666666] sm:text-right shrink-0">Feb. 2022 &ndash; April 2024</span>
+                        <span class="text-[0.8125rem] text-[#777777] sm:text-right shrink-0">Feb. 2022 &ndash; April 2024</span>
                     </div>
                     <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-4 mt-0.5">
                         <p class="text-sm text-[#555555]">Baylor Scott and White Hilcrest</p>
-                        <span class="text-[0.8125rem] text-[#666666] sm:text-right shrink-0">Waco, TX</span>
+                        <span class="text-[0.8125rem] text-[#777777] sm:text-right shrink-0">Waco, TX</span>
                     </div>
                     <ul class="mt-2.5 list-disc pl-4 space-y-1.5 text-sm text-[#111111] marker:text-[#999999]">
                         <li>Collected blood samples from patients in both the inpatient and outpatient settings using vacutainers, tubes, tourniquets, syringes, butterfly needles and straight needles.</li>
@@ -229,11 +235,11 @@
                 <article class="cv-entry">
                     <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-4">
                         <h3 class="text-[0.9375rem] font-semibold text-[#111111]">Public Health Internship</h3>
-                        <span class="text-[0.8125rem] text-[#666666] sm:text-right shrink-0">Summer 2019 &amp; Summer 2021</span>
+                        <span class="text-[0.8125rem] text-[#777777] sm:text-right shrink-0">Summer 2019 &amp; Summer 2021</span>
                     </div>
                     <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-4 mt-0.5">
                         <p class="text-sm text-[#555555]">Cayman Islands Government</p>
-                        <span class="text-[0.8125rem] text-[#666666] sm:text-right shrink-0">Cayman Islands</span>
+                        <span class="text-[0.8125rem] text-[#777777] sm:text-right shrink-0">Cayman Islands</span>
                     </div>
                     <ul class="mt-2.5 list-disc pl-4 space-y-1.5 text-sm text-[#111111] marker:text-[#999999]">
                         <li>Worked alongside the Public Health Policy team in looking into current problems affecting the population of the Cayman Islands.</li>
@@ -247,11 +253,11 @@
                 <article class="cv-entry">
                     <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-4">
                         <h3 class="text-[0.9375rem] font-semibold text-[#111111]">Patient Advocacy Intern</h3>
-                        <span class="text-[0.8125rem] text-[#666666] sm:text-right shrink-0">January 2022 &ndash; May 2022</span>
+                        <span class="text-[0.8125rem] text-[#777777] sm:text-right shrink-0">January 2022 &ndash; May 2022</span>
                     </div>
                     <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-4 mt-0.5">
                         <p class="text-sm text-[#555555]">Mission Waco Meyers Center</p>
-                        <span class="text-[0.8125rem] text-[#666666] sm:text-right shrink-0">Waco, TX</span>
+                        <span class="text-[0.8125rem] text-[#777777] sm:text-right shrink-0">Waco, TX</span>
                     </div>
                     <ul class="mt-2.5 list-disc pl-4 space-y-1.5 text-sm text-[#111111] marker:text-[#999999]">
                         <li>Worked alongside the social workers in the Meyers Center to provide insurance assistance the homeless population.</li>
@@ -264,11 +270,11 @@
                 <article class="cv-entry">
                     <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-4">
                         <h3 class="text-[0.9375rem] font-semibold text-[#111111]">Healthcare Explorers Internship</h3>
-                        <span class="text-[0.8125rem] text-[#666666] sm:text-right shrink-0">July - August 2018</span>
+                        <span class="text-[0.8125rem] text-[#777777] sm:text-right shrink-0">July - August 2018</span>
                     </div>
                     <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-4 mt-0.5">
                         <p class="text-sm text-[#555555]">Health City Cayman Islands</p>
-                        <span class="text-[0.8125rem] text-[#666666] sm:text-right shrink-0">Cayman Islands</span>
+                        <span class="text-[0.8125rem] text-[#777777] sm:text-right shrink-0">Cayman Islands</span>
                     </div>
                     <ul class="mt-2.5 list-disc pl-4 space-y-1.5 text-sm text-[#111111] marker:text-[#999999]">
                         <li>Undertook a summer internship exploring careers in the medical field and learning about healthcare administration, leadership, and care for patients at Health City Cayman Islands from leadership within the hospital.</li>
@@ -281,11 +287,11 @@
                 <article class="cv-entry">
                     <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-4">
                         <h3 class="text-[0.9375rem] font-semibold text-[#111111]">Student Photographer</h3>
-                        <span class="text-[0.8125rem] text-[#666666] sm:text-right shrink-0">January 2019 &ndash; May 2024</span>
+                        <span class="text-[0.8125rem] text-[#777777] sm:text-right shrink-0">January 2019 &ndash; May 2024</span>
                     </div>
                     <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-4 mt-0.5">
                         <p class="text-sm text-[#555555]">Baylor Athletics</p>
-                        <span class="text-[0.8125rem] text-[#666666] sm:text-right shrink-0">Waco, TX</span>
+                        <span class="text-[0.8125rem] text-[#777777] sm:text-right shrink-0">Waco, TX</span>
                     </div>
                     <ul class="mt-2.5 list-disc pl-4 space-y-1.5 text-sm text-[#111111] marker:text-[#999999]">
                         <li>Attended and photographed Baylor University sporting events.</li>
@@ -298,7 +304,7 @@
 
         <!-- ==================== SECTION 3: PROFESSIONAL AND MEDICAL EXPERIENCE ==================== -->
         <section id="medical" class="py-8 sm:py-10 border-b border-[#e5e5e5]">
-            <h2 class="text-xs font-semibold uppercase tracking-[0.12em] text-[#666666] mb-6">
+            <h2 class="text-xs font-semibold uppercase tracking-[0.12em] text-[#777777] mb-6">
                 Professional and Medical Experience
             </h2>
 
@@ -307,7 +313,7 @@
                 <article class="cv-entry">
                     <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-4">
                         <h3 class="text-[0.9375rem] font-semibold text-[#111111]">Cornerstone Free Clinic</h3>
-                        <span class="text-[0.8125rem] text-[#666666] sm:text-right shrink-0">Spring 2025 &ndash; Present</span>
+                        <span class="text-[0.8125rem] text-[#777777] sm:text-right shrink-0">Spring 2025 &ndash; Present</span>
                     </div>
                     <p class="text-sm text-[#555555] mt-0.5">Fort Worth, TX</p>
                     <ul class="mt-2 list-disc pl-4 space-y-1 text-sm text-[#111111] marker:text-[#999999]">
@@ -320,7 +326,7 @@
                 <article class="cv-entry">
                     <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-4">
                         <h3 class="text-[0.9375rem] font-semibold text-[#111111]">Ultrasound Teaching Assistant</h3>
-                        <span class="text-[0.8125rem] text-[#666666] sm:text-right shrink-0">July 2025 &ndash; Present</span>
+                        <span class="text-[0.8125rem] text-[#777777] sm:text-right shrink-0">July 2025 &ndash; Present</span>
                     </div>
                     <p class="text-sm text-[#555555] mt-0.5">Texas College Of Osteopathic Medicine</p>
                     <ul class="mt-2 list-disc pl-4 space-y-1 text-sm text-[#111111] marker:text-[#999999]">
@@ -333,7 +339,7 @@
                 <article class="cv-entry">
                     <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-4">
                         <h3 class="text-[0.9375rem] font-semibold text-[#111111]">Rural Health Scholar</h3>
-                        <span class="text-[0.8125rem] text-[#666666] sm:text-right shrink-0">November 2024 - Present</span>
+                        <span class="text-[0.8125rem] text-[#777777] sm:text-right shrink-0">November 2024 - Present</span>
                     </div>
                     <p class="text-sm text-[#555555] mt-0.5">Texas College Of Osteopathic Medicine</p>
                     <ul class="mt-2 list-disc pl-4 space-y-1 text-sm text-[#111111] marker:text-[#999999]">
@@ -346,7 +352,7 @@
                 <article class="cv-entry">
                     <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-4">
                         <h3 class="text-[0.9375rem] font-semibold text-[#111111]">John Peter Smith NICU</h3>
-                        <span class="text-[0.8125rem] text-[#666666] sm:text-right shrink-0">October 2024</span>
+                        <span class="text-[0.8125rem] text-[#777777] sm:text-right shrink-0">October 2024</span>
                     </div>
                     <p class="text-sm text-[#555555] mt-0.5">Fort Worth, TX</p>
                     <ul class="mt-2 list-disc pl-4 space-y-1 text-sm text-[#111111] marker:text-[#999999]">
@@ -359,7 +365,7 @@
                 <article class="cv-entry">
                     <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-4">
                         <h3 class="text-[0.9375rem] font-semibold text-[#111111]">Pediatric Mobile Clinic</h3>
-                        <span class="text-[0.8125rem] text-[#666666] sm:text-right shrink-0">August 2024</span>
+                        <span class="text-[0.8125rem] text-[#777777] sm:text-right shrink-0">August 2024</span>
                     </div>
                     <p class="text-sm text-[#555555] mt-0.5">Fort Worth, TX</p>
                     <ul class="mt-2 list-disc pl-4 space-y-1 text-sm text-[#111111] marker:text-[#999999]">
@@ -371,7 +377,7 @@
                 <article class="cv-entry">
                     <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-4">
                         <h3 class="text-[0.9375rem] font-semibold text-[#111111]">Rural Medicine Outreach</h3>
-                        <span class="text-[0.8125rem] text-[#666666] sm:text-right shrink-0">May 2025</span>
+                        <span class="text-[0.8125rem] text-[#777777] sm:text-right shrink-0">May 2025</span>
                     </div>
                     <p class="text-sm text-[#555555] mt-0.5">Paint Rock, TX</p>
                     <ul class="mt-2 list-disc pl-4 space-y-1 text-sm text-[#111111] marker:text-[#999999]">
@@ -383,7 +389,7 @@
                 <article class="cv-entry">
                     <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-4">
                         <h3 class="text-[0.9375rem] font-semibold text-[#111111]">HOME Clinic</h3>
-                        <span class="text-[0.8125rem] text-[#666666] sm:text-right shrink-0">October 2025</span>
+                        <span class="text-[0.8125rem] text-[#777777] sm:text-right shrink-0">October 2025</span>
                     </div>
                     <p class="text-sm text-[#555555] mt-0.5">Fort Worth, TX</p>
                     <ul class="mt-2 list-disc pl-4 space-y-1 text-sm text-[#111111] marker:text-[#999999]">
@@ -395,7 +401,7 @@
                 <article class="cv-entry">
                     <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-4">
                         <h3 class="text-[0.9375rem] font-semibold text-[#111111]">Seniors Assisting in Geriatric Education</h3>
-                        <span class="text-[0.8125rem] text-[#666666] sm:text-right shrink-0">January &ndash; November 2025</span>
+                        <span class="text-[0.8125rem] text-[#777777] sm:text-right shrink-0">January &ndash; November 2025</span>
                     </div>
                     <p class="text-sm text-[#555555] mt-0.5">Fort Worth, TX</p>
                     <ul class="mt-2 list-disc pl-4 space-y-1 text-sm text-[#111111] marker:text-[#999999]">
@@ -407,11 +413,11 @@
                 <article class="cv-entry">
                     <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-4">
                         <h3 class="text-[0.9375rem] font-semibold text-[#111111]">Conference Presentation</h3>
-                        <span class="text-[0.8125rem] text-[#666666] sm:text-right shrink-0">November 2025</span>
+                        <span class="text-[0.8125rem] text-[#777777] sm:text-right shrink-0">November 2025</span>
                     </div>
                     <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-4 mt-0.5">
                         <p class="text-sm text-[#555555]">Texas Rural Health Association Conference</p>
-                        <span class="text-[0.8125rem] text-[#666666] sm:text-right shrink-0">Sam Houston, TX</span>
+                        <span class="text-[0.8125rem] text-[#777777] sm:text-right shrink-0">Sam Houston, TX</span>
                     </div>
                     <ul class="mt-2 list-disc pl-4 space-y-1 text-sm text-[#111111] marker:text-[#999999]">
                         <li>Partnered with students at Sam Houston State College of Osteopathic Medicine to present on the topic of student driven initiatives in rural health</li>
@@ -422,7 +428,7 @@
                 <article class="cv-entry">
                     <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-4">
                         <h3 class="text-[0.9375rem] font-semibold text-[#111111]">Summer Family Medicine Preceptorship</h3>
-                        <span class="text-[0.8125rem] text-[#666666] sm:text-right shrink-0">October 2024</span>
+                        <span class="text-[0.8125rem] text-[#777777] sm:text-right shrink-0">October 2024</span>
                     </div>
                     <p class="text-sm text-[#555555] mt-0.5">Eagle Lake, TX</p>
                     <ul class="mt-2 list-disc pl-4 space-y-1 text-sm text-[#111111] marker:text-[#999999]">
@@ -435,7 +441,7 @@
                 <article class="cv-entry">
                     <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-4">
                         <h3 class="text-[0.9375rem] font-semibold text-[#111111]">Panelist for Premed Student Meeting</h3>
-                        <span class="text-[0.8125rem] text-[#666666] sm:text-right shrink-0">April 2025</span>
+                        <span class="text-[0.8125rem] text-[#777777] sm:text-right shrink-0">April 2025</span>
                     </div>
                     <ul class="mt-2 list-disc pl-4 space-y-1 text-sm text-[#111111] marker:text-[#999999]">
                         <li>Discussed the medical student experience, answered questions, gave advice to Baylor Premedical students</li>
@@ -446,7 +452,7 @@
 
         <!-- ==================== SECTION 4: VOLUNTEERING/SERVICE ==================== -->
         <section id="service" class="py-8 sm:py-10 border-b border-[#e5e5e5]">
-            <h2 class="text-xs font-semibold uppercase tracking-[0.12em] text-[#666666] mb-6">
+            <h2 class="text-xs font-semibold uppercase tracking-[0.12em] text-[#777777] mb-6">
                 Volunteering/Service
             </h2>
 
@@ -455,7 +461,7 @@
                 <article class="cv-entry">
                     <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-4">
                         <h3 class="text-[0.9375rem] font-semibold text-[#111111]">Fire Fighting Ride Along</h3>
-                        <span class="text-[0.8125rem] text-[#666666] sm:text-right shrink-0">August &amp; December 2024</span>
+                        <span class="text-[0.8125rem] text-[#777777] sm:text-right shrink-0">August &amp; December 2024</span>
                     </div>
                     <p class="text-sm text-[#555555] mt-0.5">Fort Worth, TX</p>
                     <ul class="mt-2 list-disc pl-4 space-y-1 text-sm text-[#111111] marker:text-[#999999]">
@@ -467,7 +473,7 @@
                 <article class="cv-entry">
                     <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-4">
                         <h3 class="text-[0.9375rem] font-semibold text-[#111111]">Community Garden</h3>
-                        <span class="text-[0.8125rem] text-[#666666] sm:text-right shrink-0">January 2025 - Present</span>
+                        <span class="text-[0.8125rem] text-[#777777] sm:text-right shrink-0">January 2025 - Present</span>
                     </div>
                     <p class="text-sm text-[#555555] mt-0.5">Fort Worth, TX</p>
                     <ul class="mt-2 list-disc pl-4 space-y-1 text-sm text-[#111111] marker:text-[#999999]">
@@ -479,7 +485,7 @@
                 <article class="cv-entry">
                     <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-4">
                         <h3 class="text-[0.9375rem] font-semibold text-[#111111]">Medical Mentor Preview Day Leader</h3>
-                        <span class="text-[0.8125rem] text-[#666666] sm:text-right shrink-0">April 2025</span>
+                        <span class="text-[0.8125rem] text-[#777777] sm:text-right shrink-0">April 2025</span>
                     </div>
                     <p class="text-sm text-[#555555] mt-0.5">Fort Worth, TX</p>
                     <ul class="mt-2 list-disc pl-4 space-y-1 text-sm text-[#111111] marker:text-[#999999]">
@@ -491,7 +497,7 @@
                 <article class="cv-entry">
                     <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-4">
                         <h3 class="text-[0.9375rem] font-semibold text-[#111111]">Cook&rsquo;s Children Volunteer</h3>
-                        <span class="text-[0.8125rem] text-[#666666] sm:text-right shrink-0">October 2024</span>
+                        <span class="text-[0.8125rem] text-[#777777] sm:text-right shrink-0">October 2024</span>
                     </div>
                     <p class="text-sm text-[#555555] mt-0.5">Fort Worth, TX</p>
                     <ul class="mt-2 list-disc pl-4 space-y-1 text-sm text-[#111111] marker:text-[#999999]">
@@ -503,7 +509,7 @@
                 <article class="cv-entry">
                     <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-4">
                         <h3 class="text-[0.9375rem] font-semibold text-[#111111]">Project Linus</h3>
-                        <span class="text-[0.8125rem] text-[#666666] sm:text-right shrink-0">October 2024</span>
+                        <span class="text-[0.8125rem] text-[#777777] sm:text-right shrink-0">October 2024</span>
                     </div>
                     <p class="text-sm text-[#555555] mt-0.5">Fort Worth, TX</p>
                     <ul class="mt-2 list-disc pl-4 space-y-1 text-sm text-[#111111] marker:text-[#999999]">
@@ -515,11 +521,11 @@
                 <article class="cv-entry">
                     <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-4">
                         <h3 class="text-[0.9375rem] font-semibold text-[#111111]">Alamo Hospice Services</h3>
-                        <span class="text-[0.8125rem] text-[#666666] sm:text-right shrink-0">November 2023 &ndash; April 2024</span>
+                        <span class="text-[0.8125rem] text-[#777777] sm:text-right shrink-0">November 2023 &ndash; April 2024</span>
                     </div>
                     <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-4 mt-0.5">
                         <p class="text-sm text-[#555555]">Hospice Volunteer</p>
-                        <span class="text-[0.8125rem] text-[#666666] sm:text-right shrink-0">Waco, TX</span>
+                        <span class="text-[0.8125rem] text-[#777777] sm:text-right shrink-0">Waco, TX</span>
                     </div>
                 </article>
 
@@ -527,11 +533,11 @@
                 <article class="cv-entry">
                     <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-4">
                         <h3 class="text-[0.9375rem] font-semibold text-[#111111]">Mission Waco Free Clinic</h3>
-                        <span class="text-[0.8125rem] text-[#666666] sm:text-right shrink-0">January 2022 &ndash; May 2022</span>
+                        <span class="text-[0.8125rem] text-[#777777] sm:text-right shrink-0">January 2022 &ndash; May 2022</span>
                     </div>
                     <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-4 mt-0.5">
                         <p class="text-sm text-[#555555]">Volunteer</p>
-                        <span class="text-[0.8125rem] text-[#666666] sm:text-right shrink-0">Waco, TX</span>
+                        <span class="text-[0.8125rem] text-[#777777] sm:text-right shrink-0">Waco, TX</span>
                     </div>
                     <ul class="mt-2 list-disc pl-4 space-y-1 text-sm text-[#111111] marker:text-[#999999]">
                         <li>Served the uninsured and low-income population of Waco through the Mission Waco Free clinic by assisting with check in, triaging patients, providing Spanish translation services, and shadowing doctors during patient interactions.</li>
@@ -542,11 +548,11 @@
                 <article class="cv-entry">
                     <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-4">
                         <h3 class="text-[0.9375rem] font-semibold text-[#111111]">Waco Center for Youth</h3>
-                        <span class="text-[0.8125rem] text-[#666666] sm:text-right shrink-0">September 2019 &ndash; December 2022</span>
+                        <span class="text-[0.8125rem] text-[#777777] sm:text-right shrink-0">September 2019 &ndash; December 2022</span>
                     </div>
                     <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-4 mt-0.5">
                         <p class="text-sm text-[#555555]">Volunteer</p>
-                        <span class="text-[0.8125rem] text-[#666666] sm:text-right shrink-0">Waco, TX</span>
+                        <span class="text-[0.8125rem] text-[#777777] sm:text-right shrink-0">Waco, TX</span>
                     </div>
                     <ul class="mt-2 list-disc pl-4 space-y-1 text-sm text-[#111111] marker:text-[#999999]">
                         <li>Participated in activities with the clients of Waco Center for Youth to create a better experience while they are completing treatment.</li>
@@ -558,7 +564,7 @@
 
         <!-- ==================== SECTION 5: LEADERSHIP EXPERIENCE ==================== -->
         <section id="leadership" class="py-8 sm:py-10 border-b border-[#e5e5e5]">
-            <h2 class="text-xs font-semibold uppercase tracking-[0.12em] text-[#666666] mb-6">
+            <h2 class="text-xs font-semibold uppercase tracking-[0.12em] text-[#777777] mb-6">
                 Leadership Experience
             </h2>
 
@@ -567,7 +573,7 @@
                 <article class="cv-entry">
                     <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-4">
                         <h3 class="text-[0.9375rem] font-semibold text-[#111111]">TRHA President</h3>
-                        <span class="text-[0.8125rem] text-[#666666] sm:text-right shrink-0">July 2025 - Present</span>
+                        <span class="text-[0.8125rem] text-[#777777] sm:text-right shrink-0">July 2025 - Present</span>
                     </div>
                     <p class="text-sm text-[#555555] mt-0.5">Texas College Of Osteopathic Medicine</p>
                     <ul class="mt-2 list-disc pl-4 space-y-1 text-sm text-[#111111] marker:text-[#999999]">
@@ -580,7 +586,7 @@
                 <article class="cv-entry">
                     <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-4">
                         <h3 class="text-[0.9375rem] font-semibold text-[#111111]">MBA Vice President</h3>
-                        <span class="text-[0.8125rem] text-[#666666] sm:text-right shrink-0">July 2025 - Present</span>
+                        <span class="text-[0.8125rem] text-[#777777] sm:text-right shrink-0">July 2025 - Present</span>
                     </div>
                     <p class="text-sm text-[#555555] mt-0.5">Texas College Of Osteopathic Medicine</p>
                     <ul class="mt-2 list-disc pl-4 space-y-1 text-sm text-[#111111] marker:text-[#999999]">
@@ -593,7 +599,7 @@
                 <article class="cv-entry">
                     <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-4">
                         <h3 class="text-[0.9375rem] font-semibold text-[#111111]">Latino Association of Science and Health</h3>
-                        <span class="text-[0.8125rem] text-[#666666] sm:text-right shrink-0">August 2020-May 2022</span>
+                        <span class="text-[0.8125rem] text-[#777777] sm:text-right shrink-0">August 2020-May 2022</span>
                     </div>
                     <p class="text-sm text-[#555555] mt-0.5">Baylor University</p>
                     <ul class="mt-2 list-disc pl-4 space-y-1 text-sm text-[#111111] marker:text-[#999999]">
@@ -606,7 +612,7 @@
                 <article class="cv-entry">
                     <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-4">
                         <h3 class="text-[0.9375rem] font-semibold text-[#111111]">Baylor CREW</h3>
-                        <span class="text-[0.8125rem] text-[#666666] sm:text-right shrink-0">January 2019 - May 2022</span>
+                        <span class="text-[0.8125rem] text-[#777777] sm:text-right shrink-0">January 2019 - May 2022</span>
                     </div>
                     <p class="text-sm text-[#555555] mt-0.5">Baylor University</p>
                     <ul class="mt-2 list-disc pl-4 space-y-1 text-sm text-[#111111] marker:text-[#999999]">
@@ -620,7 +626,7 @@
 
         <!-- ==================== SECTION 6: SCHOLARSHIP AND AWARDS ==================== -->
         <section id="awards" class="py-8 sm:py-10 border-b border-[#e5e5e5]">
-            <h2 class="text-xs font-semibold uppercase tracking-[0.12em] text-[#666666] mb-6">
+            <h2 class="text-xs font-semibold uppercase tracking-[0.12em] text-[#777777] mb-6">
                 Scholarship and Awards
             </h2>
 
@@ -629,11 +635,11 @@
                 <article class="cv-entry">
                     <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-4">
                         <h3 class="text-[0.9375rem] font-semibold text-[#111111]">Cayman International School</h3>
-                        <span class="text-[0.8125rem] text-[#666666] sm:text-right shrink-0">August 2014 - June 2018</span>
+                        <span class="text-[0.8125rem] text-[#777777] sm:text-right shrink-0">August 2014 - June 2018</span>
                     </div>
                     <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-4 mt-0.5">
                         <p class="text-sm text-[#555555]">Highschool Scholarship</p>
-                        <span class="text-[0.8125rem] text-[#666666] sm:text-right shrink-0">Cayman Islands</span>
+                        <span class="text-[0.8125rem] text-[#777777] sm:text-right shrink-0">Cayman Islands</span>
                     </div>
                     <p class="mt-2 text-sm text-[#111111]">
                         Recipient of the Cayman International School 4 year full tuition scholarship to attend the Cayman International School, worth $100,000 over 4 years.
@@ -644,11 +650,11 @@
                 <article class="cv-entry">
                     <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-4">
                         <h3 class="text-[0.9375rem] font-semibold text-[#111111]">Cayman Islands Government Overseas Scholarship</h3>
-                        <span class="text-[0.8125rem] text-[#666666] sm:text-right shrink-0">August 2018 &ndash; May 2022</span>
+                        <span class="text-[0.8125rem] text-[#777777] sm:text-right shrink-0">August 2018 &ndash; May 2022</span>
                     </div>
                     <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-4 mt-0.5">
                         <p class="text-sm text-[#555555]">Collegiate Scholarship</p>
-                        <span class="text-[0.8125rem] text-[#666666] sm:text-right shrink-0">Cayman Islands</span>
+                        <span class="text-[0.8125rem] text-[#777777] sm:text-right shrink-0">Cayman Islands</span>
                     </div>
                     <p class="mt-2 text-sm text-[#111111]">
                         Recipient of the Cayman Islands Government overseas tertiary scholarship to attend Baylor University amounting to $90,000 over 4 years.
@@ -659,11 +665,11 @@
                 <article class="cv-entry">
                     <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-4">
                         <h3 class="text-[0.9375rem] font-semibold text-[#111111]">IMAC Tertiary Education Scholarship</h3>
-                        <span class="text-[0.8125rem] text-[#666666] sm:text-right shrink-0">August 2018 &ndash; May 2022</span>
+                        <span class="text-[0.8125rem] text-[#777777] sm:text-right shrink-0">August 2018 &ndash; May 2022</span>
                     </div>
                     <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-4 mt-0.5">
                         <p class="text-sm text-[#555555]">Collegiate Scholarship</p>
-                        <span class="text-[0.8125rem] text-[#666666] sm:text-right shrink-0">Waco, TX</span>
+                        <span class="text-[0.8125rem] text-[#777777] sm:text-right shrink-0">Waco, TX</span>
                     </div>
                     <p class="mt-2 text-sm text-[#111111]">
                         Recipient of the Insurance Managers Association of Cayman scholarship for my overseas education endeavors at Baylor University amounting to $60,000 dollars over 4 years.
@@ -674,11 +680,11 @@
                 <article class="cv-entry">
                     <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-4">
                         <h3 class="text-[0.9375rem] font-semibold text-[#111111]">NCVO Tertiary Education Scholarship</h3>
-                        <span class="text-[0.8125rem] text-[#666666] sm:text-right shrink-0">August 2018 - May 2022</span>
+                        <span class="text-[0.8125rem] text-[#777777] sm:text-right shrink-0">August 2018 - May 2022</span>
                     </div>
                     <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-4 mt-0.5">
                         <p class="text-sm text-[#555555]">Collegiate Scholarship</p>
-                        <span class="text-[0.8125rem] text-[#666666] sm:text-right shrink-0">Waco, TX</span>
+                        <span class="text-[0.8125rem] text-[#777777] sm:text-right shrink-0">Waco, TX</span>
                     </div>
                     <p class="mt-2 text-sm text-[#111111]">
                         Recipient of the NCVO student grants for overseas scholarship for $20,000 over 4 years.
@@ -689,11 +695,11 @@
                 <article class="cv-entry">
                     <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-4">
                         <h3 class="text-[0.9375rem] font-semibold text-[#111111]">Baylor Provost Gold Scholarship</h3>
-                        <span class="text-[0.8125rem] text-[#666666] sm:text-right shrink-0">August 2018 - May 2022</span>
+                        <span class="text-[0.8125rem] text-[#777777] sm:text-right shrink-0">August 2018 - May 2022</span>
                     </div>
                     <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-4 mt-0.5">
                         <p class="text-sm text-[#555555]">Collegiate Scholarship</p>
-                        <span class="text-[0.8125rem] text-[#666666] sm:text-right shrink-0">Waco, TX</span>
+                        <span class="text-[0.8125rem] text-[#777777] sm:text-right shrink-0">Waco, TX</span>
                     </div>
                     <p class="mt-2 text-sm text-[#111111]">
                         Recipient of the Baylor University Provost Gold Scholarship amounting to $64,000 over 4 years.
@@ -704,11 +710,11 @@
                 <article class="cv-entry">
                     <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-4">
                         <h3 class="text-[0.9375rem] font-semibold text-[#111111]">Proud of Them Youth Award</h3>
-                        <span class="text-[0.8125rem] text-[#666666] sm:text-right shrink-0">July 2019</span>
+                        <span class="text-[0.8125rem] text-[#777777] sm:text-right shrink-0">July 2019</span>
                     </div>
                     <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-4 mt-0.5">
                         <p class="text-sm text-[#555555]">Award</p>
-                        <span class="text-[0.8125rem] text-[#666666] sm:text-right shrink-0">Cayman Islands</span>
+                        <span class="text-[0.8125rem] text-[#777777] sm:text-right shrink-0">Cayman Islands</span>
                     </div>
                     <p class="mt-2 text-sm text-[#111111]">
                         Awarded the Proud of Them Youth award by the Department of Education of the Cayman Islands for outstanding achievements in academics.
@@ -719,7 +725,7 @@
 
         <!-- ==================== SECTION 7: SKILLS & INTERESTS ==================== -->
         <section id="skills" class="py-8 sm:py-10">
-            <h2 class="text-xs font-semibold uppercase tracking-[0.12em] text-[#666666] mb-6">
+            <h2 class="text-xs font-semibold uppercase tracking-[0.12em] text-[#777777] mb-6">
                 Skills &amp; Interests
             </h2>
 
@@ -771,7 +777,6 @@
 
                 sections.forEach((section) => observer.observe(section));
             } catch (err) {
-                // Gracefully ignore if IntersectionObserver is unsupported
                 console.error('Scrollspy initialization error:', err);
             }
         });
