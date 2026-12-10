@@ -104,13 +104,36 @@
         }
 
         /* ==========================================================================
-           3. CLEAN SCROLLING PHOTO GALLERY
+           3. EDITORIAL INTRO SECTION
+           ========================================================================== */
+        .intro-section {
+            width: 100%;
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 48px 24px 0;
+        }
+
+        .intro-inner {
+            border-top: 1px solid var(--border-hairline);
+            border-bottom: 1px solid var(--border-hairline);
+            padding: 32px 0;
+        }
+
+        .intro-text {
+            max-width: 640px;
+            font-size: 0.9375rem;
+            line-height: 1.7;
+            color: #222222;
+        }
+
+        /* ==========================================================================
+           4. CLEAN SCROLLING PHOTO GALLERY
            ========================================================================== */
         .gallery-container {
             width: 100%;
             max-width: var(--max-width);
             margin: 0 auto;
-            padding: 64px 24px 96px;
+            padding: 48px 24px 96px;
             flex: 1;
         }
 
@@ -207,7 +230,7 @@
         }
 
         /* ==========================================================================
-           4. FULL-SCREEN MINIMALIST LIGHTBOX
+           5. FULL-SCREEN MINIMALIST LIGHTBOX
            ========================================================================== */
         .lightbox {
             position: fixed;
@@ -322,7 +345,7 @@
         }
 
         /* ==========================================================================
-           5. MINIMAL FOOTER
+           6. MINIMAL FOOTER
            ========================================================================== */
         .site-footer {
             width: 100%;
@@ -343,15 +366,23 @@
         }
 
         /* ==========================================================================
-           6. MOBILE REFINEMENTS
+           7. MOBILE REFINEMENTS
            ========================================================================== */
         @media (max-width: 600px) {
             .top-bar {
                 padding: 24px 18px 0;
             }
 
+            .intro-section {
+                padding: 32px 18px 0;
+            }
+
+            .intro-inner {
+                padding: 24px 0;
+            }
+
             .gallery-container {
-                padding: 40px 18px 64px;
+                padding: 36px 18px 64px;
             }
 
             .photo-stream {
@@ -371,6 +402,15 @@
         <a href="../index.html" class="back-link">&larr; Back to CV</a>
         <h1 class="page-title">Nathan McCoy &mdash; Fishing</h1>
     </header>
+
+    <!-- ==================== ABOUT / FISHING STORY ==================== -->
+    <section class="intro-section" aria-label="About my passion for fishing">
+        <div class="intro-inner">
+            <p class="intro-text">
+                Growing up in the Cayman Islands, fishing has always been engrained in me as a part of my culture and my heritage. My grandfather owned a fishing and diving lodge in Little Cayman where he focused on showcasing the beauty of the Caymanian waters. He passed his love of the water and fishing down to my father who then passed it down to me. I am passionate about specifically fly fishing and conservation efforts so that my children can enjoy the same beautiful sport and sit in awe of God's creation. I have targeted and caught all species of sport fish in Texas and I am looking to expand my list to include all sport fish in the United States. I hope you enjoy this portfolio of a few recent catches!  
+            </p>
+        </div>
+    </section>
 
     <!-- ==================== CLEAN SCROLLING PHOTO STREAM ==================== -->
     <main class="gallery-container">
@@ -408,7 +448,7 @@
         /* ==========================================================================
            YOUR PHOTOS — EASY TO EDIT
            --------------------------------------------------------------------------
-           1. Upload your images into a folder named `fishing/` in your GitHub repo.
+           1. Upload your images into the same folder as this HTML file.
            2. Update the list below with your filenames.
            3. `aspect` options:
               - "wide"      : Full-width hero photo (16:10) spanning both columns
